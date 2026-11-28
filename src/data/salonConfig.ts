@@ -241,7 +241,7 @@ export const EVOLUTION_COMPARISONS: EvolutionComparisonRow[] = [
     dimension: 'Visual Design & Color System',
     v1: 'Default GoDaddy Airo single-column template with low-contrast gray links and limited visual hierarchy.',
     v2: 'Hand-written custom CSS using silver-taupe (#C4BBB8), dark indigo (#39375B), ultra-violet (#745C97), and bright orchid (#DC6ACF) with system fonts.',
-    v3: 'Calm editorial salon system (MIT-licensed Tailwind CSS) pairing crisp off-white surfaces, deep plum accents (#7A3E4D), Cormorant Garamond, and Plus Jakarta Sans.',
+    v3: 'Calm editorial salon system (MIT-licensed Tailwind CSS) pairing crisp off-white surfaces, deep lavender-purple accents (#6B4C9A), Cormorant Garamond, and Plus Jakarta Sans.',
   },
   {
     dimension: 'Service Menu & Data Resilience',

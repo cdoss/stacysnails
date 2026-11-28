@@ -36,13 +36,13 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
   return (
     <div className="pb-16">
-      <section className="border-b border-[#E6E1E3] bg-white py-12 lg:py-16">
+      <section className="border-b border-[#E3DFEC] bg-white py-12 lg:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-medium text-[#7A3E4D]">Our Salon</p>
-          <h1 className="mt-2 font-display text-4xl font-semibold text-[#1C191B] sm:text-5xl">
+          <p className="text-sm font-medium text-[#6B4C9A]">Our Salon</p>
+          <h1 className="mt-2 font-display text-4xl font-semibold text-[#1A1822] sm:text-5xl">
             About {SALON_CONFIG.name}
           </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#5E5459]">
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#565263]">
             A welcoming neighborhood nail and waxing studio on Union Street dedicated to attentive care, spotless hygiene, and lasting results.
           </p>
         </div>
@@ -61,16 +61,16 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   reverseOnDesktop ? 'lg:order-2' : ''
                 }`}
               >
-                <p className="text-sm font-medium text-[#7A3E4D] tabular-nums">
+                <p className="text-sm font-medium text-[#6B4C9A] tabular-nums">
                   {story.number}
                 </p>
-                <h2 className="mt-2 font-display text-3xl font-semibold text-[#1C191B] sm:text-4xl">
+                <h2 className="mt-2 font-display text-3xl font-semibold text-[#1A1822] sm:text-4xl">
                   {story.title}
                 </h2>
-                <p className="mt-4 text-base leading-relaxed text-[#1C191B]">
+                <p className="mt-4 text-base leading-relaxed text-[#1A1822]">
                   {story.body}
                 </p>
-                <p className="mt-4 border-t border-[#E6E1E3] pt-4 text-sm leading-relaxed text-[#5E5459]">
+                <p className="mt-4 border-t border-[#E3DFEC] pt-4 text-sm leading-relaxed text-[#565263]">
                   {story.detail}
                 </p>
               </div>
@@ -80,7 +80,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   reverseOnDesktop ? 'lg:order-1' : ''
                 }`}
               >
-                <div className="aspect-[16/10] h-full overflow-hidden rounded-xl border border-[#E6E1E3] bg-white">
+                <div className="aspect-[16/10] h-full overflow-hidden rounded-xl border border-[#E3DFEC] bg-white">
                   <SalonImage
                     src={story.photo.src}
                     alt={story.photo.alt}
@@ -95,12 +95,12 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         })}
 
         {/* Quiet CTA Banner */}
-        <div className="flex flex-col gap-6 rounded-xl border border-[#E6E1E3] bg-white p-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-6 rounded-xl border border-[#E3DFEC] bg-white p-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="font-display text-2xl font-semibold text-[#1C191B] sm:text-3xl">
+            <h2 className="font-display text-2xl font-semibold text-[#1A1822] sm:text-3xl">
               Ready for your next manicure, pedicure, or waxing visit?
             </h2>
-            <p className="mt-1.5 text-sm text-[#5E5459]">
+            <p className="mt-1.5 text-sm text-[#565263]">
               Explore our current Square service menu or reserve your appointment online.
             </p>
           </div>
@@ -109,7 +109,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               href={SALON_CONFIG.squareBookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#7A3E4D] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#612F3C] whitespace-nowrap"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#6B4C9A] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#543A7D] whitespace-nowrap"
             >
               <span>Book an Appointment</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -117,7 +117,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             <button
               type="button"
               onClick={() => onNavigate('services')}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-[#E6E1E3] bg-[#FAFAFA] px-5 py-2.5 text-sm font-medium text-[#1C191B] hover:border-[#7A3E4D] hover:text-[#7A3E4D] whitespace-nowrap"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-[#E3DFEC] bg-[#FAFAFC] px-5 py-2.5 text-sm font-medium text-[#1A1822] hover:border-[#6B4C9A] hover:text-[#6B4C9A] whitespace-nowrap"
             >
               View Services
             </button>

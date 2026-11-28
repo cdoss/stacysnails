@@ -87,7 +87,7 @@ export function SocialIcons({ size = 'md' }: SocialIconsProps) {
             rel="noopener noreferrer"
             aria-label={item.ariaLabel}
             title={item.name}
-            className={`inline-flex ${buttonSize} items-center justify-center rounded-md border border-[#E6E1E3] bg-white text-[#1C191B] transition-colors hover:border-[#7A3E4D] hover:text-[#7A3E4D]`}
+            className={`inline-flex ${buttonSize} items-center justify-center rounded-md border border-[#E3DFEC] bg-white text-[#1A1822] transition-colors hover:border-[#6B4C9A] hover:text-[#6B4C9A]`}
           >
             {item.icon}
           </a>

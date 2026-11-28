@@ -23,10 +23,10 @@ export function SalonImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center gap-2 bg-[#F3F1F2] text-[#5E5459] px-6 py-8 text-center ${className}`}
+        className={`flex flex-col items-center justify-center gap-2 bg-[#F2F0F6] text-[#565263] px-6 py-8 text-center ${className}`}
       >
         <ImageOff className="h-6 w-6 opacity-60" aria-hidden="true" />
-        <span className="font-display text-lg text-[#1C191B]">
+        <span className="font-display text-lg text-[#1A1822]">
           {fallbackLabel || "Stacy's Nails & Spa"}
         </span>
       </div>
