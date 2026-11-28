@@ -13,8 +13,13 @@ export function ContactPage() {
   const [errors, setErrors] = useState<ContactValidationErrors>({});
   const [submittedName, setSubmittedName] = useState<string | null>(null);
 
+  const isMessagingDisabled = true;
+
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (isMessagingDisabled) {
+      return;
+    }
     const validationErrors = validateContactForm({ name, email, phone, message });
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -252,12 +257,19 @@ export function ContactPage() {
                   )}
                 </div>
 
-                <button
-                  type="submit"
-                  className="inline-flex min-h-[46px] items-center justify-center rounded-md bg-[#6B4C9A] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#543A7D]"
-                >
-                  Send Message
-                </button>
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+                  <button
+                    type="submit"
+                    disabled={isMessagingDisabled}
+                    aria-describedby="contact-submit-note"
+                    className="inline-flex min-h-[46px] shrink-0 items-center justify-center rounded-md bg-[#6B4C9A] px-6 py-3 text-sm font-medium whitespace-nowrap text-white transition-colors hover:bg-[#543A7D] disabled:cursor-not-allowed disabled:bg-[#E3DFEC] disabled:text-[#565263] disabled:hover:bg-[#E3DFEC]"
+                  >
+                    Send Message
+                  </button>
+                  <p id="contact-submit-note" className="text-xs text-[#565263]">
+                    Online messaging is currently unavailable—please call us during salon hours.
+                  </p>
+                </div>
               </form>
             </section>
           </div>
