@@ -103,19 +103,8 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Column 4: Central Online Booking & Social Icons */}
           <div>
             <h2 className="font-sans text-sm font-semibold text-[#1C191B]">
-              Online Booking &amp; Social
+              Social Media
             </h2>
-            <div className="mt-4">
-              <a
-                href={SALON_CONFIG.squareBookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-md bg-[#7A3E4D] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#612F3C] whitespace-nowrap"
-              >
-                <span>Book Online via Square</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
             <div className="mt-5">
               <SocialIcons size="sm" />
             </div>
