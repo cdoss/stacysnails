@@ -9,6 +9,7 @@ import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { ServicesPage } from './pages/ServicesPage';
 import { fetchPriceList } from './services/priceListService';
+import { getAnalyticsPagePath, trackPageView } from './utils/analytics';
 import { buildRouteHash, parseRouteFromHash } from './utils/salonLogic';
 
 const PAGE_TITLES: Record<PageRoute, string> = {
@@ -71,10 +72,18 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  // Update document title per page
+  const analyticsCategory =
+    currentRoute === 'services' ? activeCategory : undefined;
+
+  // Update document title and report SPA page views to Google Analytics
   useEffect(() => {
-    document.title = PAGE_TITLES[currentRoute];
-  }, [currentRoute]);
+    const pageTitle = PAGE_TITLES[currentRoute];
+    document.title = pageTitle;
+    trackPageView(
+      getAnalyticsPagePath(currentRoute, analyticsCategory),
+      pageTitle
+    );
+  }, [currentRoute, analyticsCategory]);
 
   const handleNavigate = useCallback(
     (route: PageRoute, categoryParam?: string) => {

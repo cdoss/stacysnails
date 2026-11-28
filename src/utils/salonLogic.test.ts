@@ -12,6 +12,7 @@ import {
 } from './salonLogic';
 import { ARCHIVE_SCREENSHOTS } from '../data/salonConfig';
 import type { ServiceCategory } from '../data/salonConfig';
+import { getAnalyticsPagePath } from './analytics';
 
 const sampleCategories: ServiceCategory[] = [
   {
@@ -131,4 +132,19 @@ test('filterArchiveScreenshots and getComparisonPairMeta support v1, v2, and v3 
   assert.equal(v2ToV3.leftVersion, 'v2');
   assert.equal(v2ToV3.rightVersion, 'v3');
   assert.equal(v2ToV3.shortLabel, 'v2 vs v3');
+});
+
+test('getAnalyticsPagePath strips hash prefix for GA4 page_path tracking', () => {
+  assert.equal(getAnalyticsPagePath('home'), '/');
+  assert.equal(getAnalyticsPagePath('about'), '/about');
+  assert.equal(getAnalyticsPagePath('contact'), '/contact');
+  assert.equal(getAnalyticsPagePath('services', 'all'), '/services');
+  assert.equal(
+    getAnalyticsPagePath('services', 'pedicure'),
+    '/services?category=pedicure'
+  );
+  assert.equal(
+    getAnalyticsPagePath('admin-before-after'),
+    '/admin/before-after'
+  );
 });

@@ -84,6 +84,7 @@ export const SALON_CONFIG = {
     'https://www.yelp.com/biz/stacys-nails-and-spa-lynn?osq=stacy%27s+nails',
   legacyPdfUrl: '/assets/aistudio/old_stacys_website_3a771892.pdf',
   v2ColorPdfUrl: '/assets/legacy/v2_stacys_website_color.pdf',
+  gaMeasurementId: 'G-01BBHJV5H8',
 } as const;
 
 export const SALON_HOURS: SalonHoursEntry[] = [
