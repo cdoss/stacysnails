@@ -70,7 +70,8 @@ export function ServicesPage({
                 />
                 <input
                   id="service-search-input"
-                  type="search"
+                  type="text"
+                  inputMode="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Try Gel, Spa Pedicure, Gel-X…"
