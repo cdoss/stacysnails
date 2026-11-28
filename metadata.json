@@ -1,0 +1,6 @@
+{
+  "name": "Stacy's Nails & Spa",
+  "description": "Modern multi-page website for Stacy's Nails & Spa in Lynn, MA featuring nail care, waxing services, current Square service pricing, online Square booking, and accessible navigation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
