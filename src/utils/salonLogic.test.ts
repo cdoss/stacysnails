@@ -2,12 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildRouteHash,
+  filterArchiveScreenshots,
   filterServiceCategories,
   getCategoryStartingPrice,
+  getComparisonPairMeta,
   parsePriceDisplay,
   parseRouteFromHash,
   validateContactForm,
 } from './salonLogic';
+import { ARCHIVE_SCREENSHOTS } from '../data/salonConfig';
 import type { ServiceCategory } from '../data/salonConfig';
 
 const sampleCategories: ServiceCategory[] = [
@@ -112,4 +115,20 @@ test('validateContactForm validates required fields', () => {
     message: 'Do you accept walk-ins on Saturday morning?',
   });
   assert.deepEqual(ok, {});
+});
+
+test('filterArchiveScreenshots and getComparisonPairMeta support v1, v2, and v3 archive views', () => {
+  const allShots = filterArchiveScreenshots(ARCHIVE_SCREENSHOTS, 'all');
+  const v1Shots = filterArchiveScreenshots(ARCHIVE_SCREENSHOTS, 'v1');
+  const v2Shots = filterArchiveScreenshots(ARCHIVE_SCREENSHOTS, 'v2');
+
+  assert.equal(allShots.length, 9);
+  assert.equal(v1Shots.length, 5);
+  assert.equal(v2Shots.length, 4);
+  assert.ok(v2Shots.every((shot) => shot.version === 'v2'));
+
+  const v2ToV3 = getComparisonPairMeta('v2-v3');
+  assert.equal(v2ToV3.leftVersion, 'v2');
+  assert.equal(v2ToV3.rightVersion, 'v3');
+  assert.equal(v2ToV3.shortLabel, 'v2 vs v3');
 });

@@ -38,13 +38,24 @@ export interface SalonHoursEntry {
   isClosed?: boolean;
 }
 
-export interface LegacyScreenshot {
+export type ArchiveVersion = 'v1' | 'v2';
+
+export interface ArchiveScreenshot {
   id: string;
-  pageNumber: number;
+  version: ArchiveVersion;
+  eraLabel: string;
+  pageLabel: string;
   title: string;
   caption: string;
   imageSrc: string;
   highlightNote: string;
+}
+
+export interface EvolutionComparisonRow {
+  dimension: string;
+  v1: string;
+  v2: string;
+  v3: string;
 }
 
 const env =
@@ -72,6 +83,7 @@ export const SALON_CONFIG = {
   yelpUrl:
     'https://www.yelp.com/biz/stacys-nails-and-spa-lynn?osq=stacy%27s+nails',
   legacyPdfUrl: '/assets/aistudio/old_stacys_website_3a771892.pdf',
+  v2ColorPdfUrl: '/assets/legacy/v2_stacys_website_color.pdf',
 } as const;
 
 export const SALON_HOURS: SalonHoursEntry[] = [
@@ -99,96 +111,157 @@ export const SALON_PHOTOS = {
   },
 } as const;
 
-export const LEGACY_SCREENSHOTS: LegacyScreenshot[] = [
+export const V2_PALETTE_SWATCHES = [
+  { name: 'Silver', hex: '#C4BBB8' },
+  { name: 'Space Cadet', hex: '#39375B' },
+  { name: 'Ultra Violet', hex: '#745C97' },
+  { name: 'Orchid', hex: '#DC6ACF' },
+  { name: 'Lavender Pink', hex: '#F5B0CB' },
+] as const;
+
+export const ARCHIVE_SCREENSHOTS: ArchiveScreenshot[] = [
   {
-    id: 'legacy-hero',
-    pageNumber: 1,
-    title: 'Original Top Hero & About Intro',
+    id: 'v2-home',
+    version: 'v2',
+    eraLabel: 'v2 · First React Build',
+    pageLabel: 'Home Page',
+    title: 'v2 Homepage & Highlight Cards',
     caption:
-      'Single-column GoDaddy Airo landing section with no top navigation bar and an unstyled text link for booking.',
+      'Introduced React multi-page routing, a dark indigo header bar, three centered highlight cards, Square/Services/Contact buttons, and an embedded map footer on a silver-taupe background.',
+    imageSrc: '/assets/legacy/v2-home.png',
+    highlightNote:
+      'v3 replaces the taupe/orchid palette with a calm editorial layout, real salon photography in the hero, and clear single-primary-CTA hierarchy.',
+  },
+  {
+    id: 'v2-services',
+    version: 'v2',
+    eraLabel: 'v2 · First React Build',
+    pageLabel: 'Services Page',
+    title: 'v2 Services Page (Offline API State)',
+    caption:
+      'Attempted to fetch prices from an external backend API (chandydoss.com/nail-salon/api/services) that went offline, leaving visitors stuck on "Loading services..." with no fallback.',
+    imageSrc: '/assets/legacy/v2-services.png',
+    highlightNote:
+      'v3 loads all 20 current Square nail services reliably from versioned GitHub Pages JSON with search, category tabs, and optional API reconnection.',
+  },
+  {
+    id: 'v2-about',
+    version: 'v2',
+    eraLabel: 'v2 · First React Build',
+    pageLabel: 'About Us Page',
+    title: 'v2 About Us & Salon Photography',
+    caption:
+      'Separated salon story blocks ("Treat Yourself", "Cleanliness", "Walk-Ins Welcome") onto a white panel with wide rounded image cards and centered prose.',
+    imageSrc: '/assets/legacy/v2-about.png',
+    highlightNote:
+      'v3 refines reading measure, typography pairing, and image framing while keeping a direct path to Square booking.',
+  },
+  {
+    id: 'v2-contact',
+    version: 'v2',
+    eraLabel: 'v2 · First React Build',
+    pageLabel: 'Contact Page',
+    title: 'v2 Contact, Hours & Social Icons',
+    caption:
+      'Added social icons and hours, but showed conflicting Sunday hours ("Sun: 10:00 am – 5:00 pm" in body vs. "Sun: Closed" in footer), an outdated Instagram link, and low-contrast orchid phone text.',
+    imageSrc: '/assets/legacy/v2-contact.png',
+    highlightNote:
+      'v3 unifies hours everywhere (Mon–Sat 9 AM–7 PM, Sun Closed), centralizes salon details in the footer, and updates Instagram & Facebook links.',
+  },
+  {
+    id: 'v1-hero',
+    version: 'v1',
+    eraLabel: 'v1 · Original GoDaddy Site',
+    pageLabel: 'Page 1 / 11',
+    title: 'v1 Top Hero & About Intro',
+    caption:
+      'Single-column GoDaddy Airo landing section with no top navigation bar and an unstyled plain-text booking link.',
     imageSrc: '/assets/legacy/old-page-01.png',
     highlightNote:
-      'Replaced with a persistent accessible top navigation bar, clear hero hierarchy, and direct Square booking CTA.',
+      'v2 added a top navigation bar and dedicated pages; v3 added editorial typography, accessible contrast, and a persistent Book Now header action.',
   },
   {
-    id: 'legacy-about',
-    pageNumber: 2,
-    title: 'Original Cleanliness & Walk-Ins Section',
+    id: 'v1-about',
+    version: 'v1',
+    eraLabel: 'v1 · Original GoDaddy Site',
+    pageLabel: 'Page 2 / 11',
+    title: 'v1 Cleanliness & Walk-Ins Section',
     caption:
-      'Centered paragraphs stacked vertically below large full-bleed images with no interactive path to services or booking.',
+      'Centered paragraphs stacked vertically below full-bleed photos inside one continuous 11-screen scroll.',
     imageSrc: '/assets/legacy/old-page-02.png',
     highlightNote:
-      'Moved onto a dedicated About page with balanced 2-column typography and direct Square booking actions.',
+      'Separated onto a dedicated About page in v2 and upgraded to balanced two-column editorial storytelling in v3.',
   },
   {
-    id: 'legacy-manicures',
-    pageNumber: 3,
-    title: 'Original Services & Manicures List',
+    id: 'v1-manicures',
+    version: 'v1',
+    eraLabel: 'v1 · Original GoDaddy Site',
+    pageLabel: 'Page 3 / 11',
+    title: 'v1 Services & Manicures List',
     caption:
-      'Long vertical list of outdated services across 8 printed pages without category tabs or search.',
+      'Long vertical list of outdated services (including discontinued lashes) spanning 8 printed pages with no category tabs or search.',
     imageSrc: '/assets/legacy/old-page-03.png',
     highlightNote:
-      'Replaced by a dynamically fetched JSON menu synced to the current Square nail catalog with search and category tabs.',
+      'v2 tried loading services from a custom backend that went offline; v3 restores a fast, searchable Square-synced nail catalog.',
   },
   {
-    id: 'legacy-combos',
-    pageNumber: 5,
-    title: 'Original Combinations & Enhancements',
+    id: 'v1-combos',
+    version: 'v1',
+    eraLabel: 'v1 · Original GoDaddy Site',
+    pageLabel: 'Page 5 / 11',
+    title: 'v1 Combinations & Enhancements',
     caption:
-      'Static text blocks previously tied to an external backend service that broke when the host went offline.',
+      'Dense vertical menu blocks without clear category filtering, duration notes, or direct Square booking actions.',
     imageSrc: '/assets/legacy/old-page-05.png',
     highlightNote:
-      'Decoupled data adapter loads cleanly from GitHub Pages JSON today and reconnects to an API via one env variable.',
+      'Organized into 4 clean Square categories in v3 with instant search, pricing notes, and direct booking links.',
   },
   {
-    id: 'legacy-contact',
-    pageNumber: 11,
-    title: 'Original Contact & 2018 Footer',
+    id: 'v1-contact',
+    version: 'v1',
+    eraLabel: 'v1 · Original GoDaddy Site',
+    pageLabel: 'Page 11 / 11',
+    title: 'v1 Contact & GoDaddy Footer',
     caption:
-      'Address, phone number, hours toggle, and GoDaddy Airo branding buried at the very bottom of an 11-page scroll.',
+      'Address, phone number, expandable hours, and GoDaddy Airo branding buried at the very bottom of an 11-page scroll.',
     imageSrc: '/assets/legacy/old-page-11.png',
     highlightNote:
-      'Elevated into a persistent site-wide footer and a dedicated Contact & Hours page showing Mon–Sat hours and Sunday closed.',
+      'v2 moved location into a site-wide footer; v3 centralized hours, directions, phone, and Square booking cleanly with zero duplicate blocks.',
   },
 ];
 
-export const EVOLUTION_COMPARISONS = [
+export const EVOLUTION_COMPARISONS: EvolutionComparisonRow[] = [
   {
-    dimension: 'Site Architecture & Navigation',
-    before:
-      'Single 11-page vertical scroll with no navigation bar, forcing clients to scroll past dozens of items to find hours or booking.',
-    after:
-      'Multi-page React navigation (Home, Services, About, Contact) with a persistent header, mobile drawer, and structured footer.',
+    dimension: 'Navigation & Site Structure',
+    v1: 'Single 11-page vertical scroll with no header menu; visitors had to scroll past every service to find hours or contact info.',
+    v2: 'First React SPA with a 4-page top bar (Home, About, Services, Contact) and persistent footer, but no mobile menu drawer or header Book Now button.',
+    v3: 'Refined 4-page React SPA with a responsive mobile drawer, persistent Square Book Now header CTA, skip-to-content link, and clean hash routing.',
   },
   {
-    dimension: 'Current Service Menu',
-    before:
-      'Included discontinued lash services, outdated prices, and depended on an external backend that went offline.',
-    after:
-      'Loads dynamically from a versioned JSON menu synced to your current Square Appointments catalog (nails + in-salon waxing), with drop-in API reconnection.',
+    dimension: 'Visual Design & Color System',
+    v1: 'Default GoDaddy Airo single-column template with low-contrast gray links and limited visual hierarchy.',
+    v2: 'Hand-written custom CSS using silver-taupe (#C4BBB8), dark indigo (#39375B), ultra-violet (#745C97), and bright orchid (#DC6ACF) with system fonts.',
+    v3: 'Calm editorial salon system (MIT-licensed Tailwind CSS) pairing crisp off-white surfaces, deep plum accents (#7A3E4D), Cormorant Garamond, and Plus Jakarta Sans.',
   },
   {
-    dimension: 'Online Booking',
-    before:
-      'Plain gray "Book An Appointment" text link buried under the hero title.',
-    after:
-      'Prominent Book Now links in the header, hero, services menu, and footer pointing directly to your live Square Appointments calendar.',
+    dimension: 'Service Menu & Data Resilience',
+    v1: 'Static multi-page list containing discontinued lash services and outdated pricing with no search or category filters.',
+    v2: 'Fetched from an external custom API (chandydoss.com/nail-salon/api) that went offline, leaving the Services page stuck on "Loading services...".',
+    v3: 'Loads 20 live Square nail services (plus in-salon waxing note) from reliable GitHub Pages JSON with search, category tabs, and optional API override.',
   },
   {
-    dimension: 'Accessibility & Usability',
-    before:
-      'Low-contrast gray text, missing semantic landmarks, no skip-to-content link, and unlabelled icon controls.',
-    after:
-      'WCAG AA color contrast (4.5:1+), skip navigation link, semantic HTML landmarks, keyboard-operable tabs, and 44px+ mobile touch targets.',
+    dimension: 'Online Booking, Hours & Socials',
+    v1: 'Plain gray "Book An Appointment" text link buried below the hero title; no social icon bar.',
+    v2: 'Added Square booking button on Home and social icons on Contact, but had conflicting Sunday hours (Open on Contact vs. Closed in Footer) and old Instagram link.',
+    v3: 'Direct Square booking across header, hero, services, and footer; consistent Mon–Sat hours (Sun Closed); updated Facebook & Instagram icon links.',
   },
   {
-    dimension: 'Hosting & Software Cost',
-    before:
-      'GoDaddy Airo website builder footer with limited control over React architecture.',
-    after:
-      '100% open-source React.js + MIT-licensed Tailwind CSS (zero license fees for commercial use) ready for free GitHub Pages hosting.',
+    dimension: 'Accessibility & Hosting Cost',
+    v1: 'Hosted on GoDaddy Airo website builder with missing landmarks and low contrast.',
+    v2: 'Free GitHub Pages React build, but low-contrast orchid text on taupe, print-to-PDF color loss, and inconsistent heading hierarchy.',
+    v3: 'Free GitHub Pages React + MIT Tailwind build with WCAG AA contrast (4.5:1+), semantic landmarks, keyboard navigation, and 44px+ touch targets.',
   },
-] as const;
+];
 
 export const NAV_ITEMS: Array<{ route: PageRoute; label: string; hash: string }> = [
   { route: 'home', label: 'Home', hash: '#/' },
